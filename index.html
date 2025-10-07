@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Private Streaming Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-play-circle"></i>StreamFlix
+                </a>
+                <nav id="main-nav">
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-section="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-section="movies">Movies</a></li>
+                        <li><a href="#" class="nav-link" data-section="series">Web Series</a></li>
+                        <li><a href="#" class="nav-link" data-section="anime">Anime</a></li>
+                        <li><a href="#" class="nav-link" data-section="mylist">My List</a></li>
+                    </ul>
+                </nav>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search for movies, series...">
+                </div>
+                <div id="auth-buttons">
+                    <button class="btn btn-secondary" onclick="openModal('login-modal')">Login</button>
+                    <button class="btn btn-primary" onclick="openModal('signup-modal')">Sign Up</button>
+                </div>
+                <div id="user-menu" style="display: none;">
+                    <button class="btn btn-secondary" id="user-name">User</button>
+                    <button class="btn btn-primary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home-section">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Unlimited Entertainment, Privately Yours</h1>
+                    <p>Stream thousands of movies, web series, and anime exclusively on our private platform. No ads, no tracking, just pure entertainment.</p>
+                    <div>
+                        <button class="btn btn-primary">Start Watching</button>
+                        <button class="btn btn-secondary">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Movies -->
+        <section class="container">
+            <div class="section-title">
+                <h2>Featured Movies</h2>
+                <a href="#" class="see-all">See All</a>
+            </div>
+            <div class="content-row" id="featured-movies">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Popular Web Series -->
+        <section class="container">
+            <div class="section-title">
+                <h2>Popular Web Series</h2>
+                <a href="#" class="see-all">See All</a>
+            </div>
+            <div class="content-row" id="web-series">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Anime Section -->
+        <section class="container">
+            <div class="section-title">
+                <h2>Anime Collection</h2>
+                <a href="#" class="see-all">See All</a>
+            </div>
+            <div class="content-row" id="anime">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </section>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard" class="dashboard container">
+        <div class="dashboard-header">
+            <h2>Admin Dashboard</h2>
+            <button class="btn btn-primary" onclick="showSection('home-section')">Back to Home</button>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <div class="number" id="total-users">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Active Streams</h3>
+                <div class="number" id="active-streams">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Content</h3>
+                <div class="number" id="total-content">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Today's Views</h3>
+                <div class="number" id="today-views">0</div>
+            </div>
+        </div>
+
+        <div class="admin-actions">
+            <div class="action-card" onclick="openModal('add-content-modal')">
+                <h3><i class="fas fa-plus-circle"></i> Add New Content</h3>
+                <p>Add new movies, web series, or anime to the platform</p>
+            </div>
+            <div class="action-card" onclick="openModal('view-users-modal')">
+                <h3><i class="fas fa-users"></i> View Users</h3>
+                <p>See all registered users and their activities</p>
+            </div>
+            <div class="action-card" onclick="openModal('view-content-modal')">
+                <h3><i class="fas fa-film"></i> Manage Content</h3>
+                <p>Edit or remove existing content from the platform</p>
+            </div>
+            <div class="action-card" onclick="openModal('view-stats-modal')">
+                <h3><i class="fas fa-chart-line"></i> View Statistics</h3>
+                <p>See detailed analytics about platform usage</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Player Section -->
+    <section id="video-player" class="video-player container">
+        <div class="player-container">
+            <div class="video-placeholder">
+                <i class="fas fa-play-circle" style="font-size: 5rem; color: var(--primary-accent);"></i>
+            </div>
+            <div class="video-info">
+                <h2 id="video-title">Movie Title</h2>
+                <div class="video-meta">
+                    <span id="video-year">2023</span>
+                    <span id="video-genre">Action</span>
+                    <span id="video-rating">4.5/5</span>
+                </div>
+                <p class="video-description" id="video-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam auctor, nisl eu ultricies lacinia, nunc nisl aliquam nisl, eu aliquam nisl nunc eu nisl.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="showSection('home-section')">Back to Browse</button>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Login to StreamFlix</h2>
+                <button class="close-modal" onclick="closeModal('login-modal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="Enter your password">
+            </div>
+            <div class="form-group">
+                <label for="user-type">Login as:</label>
+                <select id="login-user-type">
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="login()">Login</button>
+            <div class="form-footer">
+                <p>Don't have an account? <a href="#" onclick="closeModal('login-modal'); openModal('signup-modal')">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create an Account</h2>
+                <button class="close-modal" onclick="closeModal('signup-modal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <input type="text" id="signup-name" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="signup-email">Email</label>
+                <input type="email" id="signup-email" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" placeholder="Create a password">
+            </div>
+            <div class="form-group">
+                <label for="signup-type">Sign up as:</label>
+                <select id="signup-user-type">
+                    <option value="user">User</option>
+                    <option value="admin">Admin (Requires Admin Code)</option>
+                </select>
+            </div>
+            <div class="form-group" id="admin-code-group" style="display: none;">
+                <label for="admin-code">Admin Code</label>
+                <input type="password" id="admin-code" placeholder="Enter admin code">
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="signup()">Sign Up</button>
+            <div class="form-footer">
+                <p>Already have an account? <a href="#" onclick="closeModal('signup-modal'); openModal('login-modal')">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Content Modal -->
+    <div class="modal" id="add-content-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Content</h2>
+                <button class="close-modal" onclick="closeModal('add-content-modal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="content-title">Title</label>
+                <input type="text" id="content-title" placeholder="Enter title">
+            </div>
+            <div class="form-group">
+                <label for="content-type">Type</label>
+                <select id="content-type">
+                    <option value="movie">Movie</option>
+                    <option value="series">Web Series</option>
+                    <option value="anime">Anime</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="content-genre">Genre</label>
+                <input type="text" id="content-genre" placeholder="Enter genre">
+            </div>
+            <div class="form-group">
+                <label for="content-year">Year</label>
+                <input type="number" id="content-year" placeholder="Enter year">
+            </div>
+            <div class="form-group">
+                <label for="content-rating">Rating</label>
+                <input type="number" id="content-rating" step="0.1" min="0" max="5" placeholder="Enter rating">
+            </div>
+            <div class="form-group">
+                <label for="content-description">Description</label>
+                <textarea id="content-description" rows="3" placeholder="Enter description"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="content-image">Image URL</label>
+                <input type="text" id="content-image" placeholder="Enter image URL">
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="addContent()">Add Content</button>
+        </div>
+    </div>
+
+    <!-- View Users Modal -->
+    <div class="modal" id="view-users-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Registered Users</h2>
+                <button class="close-modal" onclick="closeModal('view-users-modal')">&times;</button>
+            </div>
+            <div id="users-list">
+                <!-- Users will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>StreamFlix</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Devices</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Browse</h3>
+                    <ul>
+                        <li><a href="#">Movies</a></li>
+                        <li><a href="#">Web Series</a></li>
+                        <li><a href="#">Anime</a></li>
+                        <li><a href="#">Genres</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 StreamFlix. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
